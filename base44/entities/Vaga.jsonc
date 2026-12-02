@@ -1,0 +1,112 @@
+{
+  "name": "Vaga",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "title": "Cargo / título da vaga"
+    },
+    "empresa": {
+      "type": "string",
+      "title": "Nome da loja ou empresa"
+    },
+    "loja_id": {
+      "type": "string",
+      "title": "Loja cadastrada (id, opcional)"
+    },
+    "descricao": {
+      "type": "string",
+      "title": "Perfil procurado e atividades"
+    },
+    "requisitos": {
+      "type": "string",
+      "title": "Requisitos"
+    },
+    "beneficios": {
+      "type": "string",
+      "title": "Salário e benefícios"
+    },
+    "contratacao": {
+      "type": "string",
+      "title": "Tipo de contratação",
+      "enum": ["clt", "pj", "estagio", "temporario", "freelancer", "voluntario"],
+      "default": "clt"
+    },
+    "modalidade": {
+      "type": "string",
+      "title": "Modalidade",
+      "enum": ["presencial", "hibrido", "remoto"],
+      "default": "presencial"
+    },
+    "estado": {
+      "type": "string",
+      "title": "Estado (sigla)",
+      "enum": ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
+      "default": "DF"
+    },
+    "cidade": {
+      "type": "string",
+      "title": "Cidade"
+    },
+    "email_curriculo": {
+      "type": "string",
+      "title": "E-mail para enviar o currículo",
+      "format": "email"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["aberta", "encerrada"],
+      "default": "aberta"
+    }
+  },
+  "required": [
+    "titulo",
+    "empresa",
+    "email_curriculo"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "aberta"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

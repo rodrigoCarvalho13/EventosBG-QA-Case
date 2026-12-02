@@ -1,0 +1,23 @@
+{
+  "name": "Podcast",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "title": "Nome do podcast" },
+    "slug": { "type": "string", "title": "Endereço amigável (URL)" },
+    "bio": { "type": "string", "title": "Sobre o podcast" },
+    "photo_url": { "type": "string", "title": "Capa / logo" },
+    "spotify": { "type": "string", "title": "Spotify (link)" },
+    "apple": { "type": "string", "title": "Apple Podcasts (link)" },
+    "youtube": { "type": "string", "title": "YouTube (@ ou link)" },
+    "instagram": { "type": "string", "title": "Instagram (@)" },
+    "site": { "type": "string", "title": "Site / outro link" },
+    "ultimo_episodio_em": { "type": "string", "title": "Último episódio em" }
+  },
+  "required": ["name"],
+  "rls": {
+    "read": {},
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": { "$or": [{ "created_by_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } }] },
+    "delete": { "$or": [{ "created_by_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } }] }
+  }
+}

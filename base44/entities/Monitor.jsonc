@@ -1,0 +1,118 @@
+{
+  "name": "Monitor",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "title": "Nome" },
+    "slug": { "type": "string", "title": "Endereço amigável (URL)" },
+    "idade": { "type": "number", "title": "Idade" },
+    "genero": { "type": "string", "title": "Gênero" },
+    "bio": { "type": "string", "title": "Bio" },
+    "photo_url": { "type": "string", "title": "Foto", "format": "url" },
+    "jogos": {
+      "type": "array",
+      "title": "Jogos que ensina",
+      "items": { "type": "string" }
+    },
+    "acervo_qtd": { "type": "number", "title": "Quantidade de jogos que conhece" },
+    "jogos_obs": { "type": "string", "title": "Observação sobre os jogos" },
+    "criterios_media": { "type": "object", "title": "Média por critério de avaliação" },
+    "estilos": {
+      "type": "array",
+      "title": "Estilos de jogo",
+      "items": { "type": "string" }
+    },
+    "servicos": {
+      "type": "array",
+      "title": "Tipos de serviço",
+      "items": { "type": "string" }
+    },
+    "tipos_evento": {
+      "type": "array",
+      "title": "Tipos de evento",
+      "items": { "type": "string" }
+    },
+    "preco_hora": { "type": "number", "title": "Valor mínimo por hora" },
+    "preco_diaria": { "type": "number", "title": "Valor mínimo da diária" },
+    "transporte_incluso": { "type": "boolean", "title": "Transporte incluso na diária", "default": false },
+    "alimentacao_inclusa": { "type": "boolean", "title": "Alimentação inclusa na diária", "default": false },
+    "locais": {
+      "type": "array",
+      "title": "Locais que atende",
+      "items": {
+        "type": "object",
+        "properties": {
+          "estado": { "type": "string", "title": "Estado" },
+          "cidade": { "type": "string", "title": "Cidade" },
+          "bairro": { "type": "string", "title": "Bairro" },
+          "local": { "type": "string", "title": "Local" }
+        }
+      }
+    },
+    "estados": {
+      "type": "array",
+      "title": "Estados",
+      "items": { "type": "string" }
+    },
+    "cidades": {
+      "type": "array",
+      "title": "Cidades",
+      "items": { "type": "string" }
+    },
+    "bairros": {
+      "type": "array",
+      "title": "Bairros",
+      "items": { "type": "string" }
+    },
+    "dias_bloqueados": {
+      "type": "array",
+      "title": "Dias bloqueados",
+      "items": { "type": "string" }
+    },
+    "dias_extras": {
+      "type": "array",
+      "title": "Dias abertos fora da semana",
+      "items": {
+        "type": "object",
+        "properties": {
+          "data": { "type": "string", "title": "Data" },
+          "inicio": { "type": "string", "title": "Início" },
+          "horas": { "type": "number", "title": "Horas" }
+        }
+      }
+    },
+    "disponibilidade": {
+      "type": "array",
+      "title": "Disponibilidade semanal",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dia": {
+            "type": "string",
+            "title": "Dia",
+            "enum": ["domingo", "segunda", "terca", "quarta", "quinta", "sexta", "sabado"]
+          },
+          "inicio": { "type": "string", "title": "Início" },
+          "horas": { "type": "number", "title": "Horas" }
+        }
+      }
+    },
+    "nota_media": { "type": "number", "title": "Nota média", "default": 0 },
+    "total_avaliacoes": { "type": "number", "title": "Total de avaliações", "default": 0 },
+    "publicado": { "type": "boolean", "title": "Visível no catálogo", "default": true },
+    "owner_id": { "type": "string", "title": "Dono (id)" }
+  },
+  "required": ["name"],
+  "rls": {
+    "read": {
+      "$or": [
+        { "data.publicado": true },
+        { "data.owner_id": "{{user.id}}" },
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

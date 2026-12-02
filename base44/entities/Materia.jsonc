@@ -1,0 +1,67 @@
+{
+  "name": "Materia",
+  "type": "object",
+  "properties": {
+    "titulo": { "type": "string", "title": "Título" },
+    "slug": { "type": "string", "title": "Endereço amigável (URL)" },
+    "subtitulo": { "type": "string", "title": "Subtítulo / resumo" },
+    "corpo": { "type": "string", "title": "Corpo (HTML)" },
+    "capa_url": { "type": "string", "title": "Miniatura", "format": "url" },
+    "galeria": {
+      "type": "array",
+      "title": "Galeria de fotos",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "title": "Foto", "format": "url" },
+          "legenda": { "type": "string", "title": "Legenda" },
+          "capa": { "type": "boolean", "title": "Miniatura da matéria", "default": false }
+        }
+      }
+    },
+    "evento_id": { "type": "string", "title": "Evento relacionado (id)" },
+    "evento_slug": { "type": "string", "title": "Evento relacionado (endereço)" },
+    "evento_titulo": { "type": "string", "title": "Evento relacionado (título)" },
+    "data_evento": { "type": "string", "title": "Data do evento", "format": "date" },
+    "estado": {
+      "type": "string",
+      "title": "Estado (sigla)",
+      "enum": ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
+      "default": "DF"
+    },
+    "cidade": { "type": "string", "title": "Cidade" },
+    "autor": { "type": "string", "title": "Autor (nome público)" },
+    "autor_nome": { "type": "string", "title": "Autor (primeiro nome e inicial)" },
+    "owner_id": { "type": "string", "title": "Autor (id)" },
+    "tags": {
+      "type": "array",
+      "title": "Tags",
+      "items": { "type": "string" }
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["rascunho", "publicada", "oculta"],
+      "default": "rascunho"
+    },
+    "publicada": { "type": "boolean", "title": "Visível no site", "default": false },
+    "publicada_em": { "type": "string", "title": "Data de publicação", "format": "date-time" },
+    "criada_em": { "type": "string", "title": "Criada em", "format": "date-time" },
+    "excluida": { "type": "boolean", "title": "Excluída (continua na cota do dia)", "default": false },
+    "oculta_admin": { "type": "boolean", "title": "Oculta pela moderação", "default": false }
+  },
+  "required": ["titulo"],
+  "rls": {
+    "read": {
+      "$or": [
+        { "data.publicada": true },
+        { "data.owner_id": "{{user.id}}" },
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

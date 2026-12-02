@@ -1,0 +1,44 @@
+{
+  "name": "ReservaMonitor",
+  "type": "object",
+  "properties": {
+    "monitor_id": { "type": "string", "title": "Monitor (id)" },
+    "monitor_slug": { "type": "string", "title": "Monitor (endereço)" },
+    "monitor_nome": { "type": "string", "title": "Monitor (nome)" },
+    "monitor_owner_id": { "type": "string", "title": "Dono do perfil (id)" },
+    "cliente_id": { "type": "string", "title": "Cliente (id)" },
+    "cliente_nome": { "type": "string", "title": "Cliente (nome)" },
+    "cliente_email": { "type": "string", "title": "Cliente (e-mail)", "format": "email" },
+    "jogo": { "type": "string", "title": "Jogo" },
+    "jogos_evento": { "type": "array", "title": "Jogos que estarão no evento", "items": { "type": "string" } },
+    "data": { "type": "string", "title": "Data", "format": "date" },
+    "inicio": { "type": "string", "title": "Início" },
+    "duracao_horas": { "type": "number", "title": "Duração (horas)" },
+    "local_estado": { "type": "string", "title": "Estado" },
+    "local_cidade": { "type": "string", "title": "Cidade" },
+    "local_bairro": { "type": "string", "title": "Bairro" },
+    "local_nome": { "type": "string", "title": "Local" },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["solicitada", "confirmada", "paga", "finalizada", "cancelada", "expirada"],
+      "default": "solicitada"
+    },
+    "cliente_pago": { "type": "boolean", "title": "Cliente confirmou o pagamento", "default": false },
+    "monitor_pago": { "type": "boolean", "title": "Monitor confirmou o pagamento", "default": false },
+    "observacao": { "type": "string", "title": "Observação" }
+  },
+  "required": ["monitor_id", "cliente_id", "jogo", "data", "inicio"],
+  "rls": {
+    "read": {
+      "$or": [
+        { "data.cliente_id": "{{user.id}}" },
+        { "data.monitor_owner_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

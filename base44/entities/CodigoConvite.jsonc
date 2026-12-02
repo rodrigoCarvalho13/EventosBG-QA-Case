@@ -1,0 +1,26 @@
+{
+  "name": "CodigoConvite",
+  "type": "object",
+  "properties": {
+    "evento_id": { "type": "string", "title": "Evento (id)" },
+    "evento_owner_id": { "type": "string", "title": "Dono do evento (id)" },
+    "codigo": { "type": "string", "title": "Código (normalizado)" },
+    "usado": { "type": "boolean", "title": "Usado", "default": false },
+    "usado_por_nome": { "type": "string", "title": "Usado por (nome)" },
+    "usado_por_email": { "type": "string", "title": "Usado por (e-mail)" },
+    "usado_em": { "type": "string", "title": "Usado em", "format": "date-time" },
+    "reserva": { "type": "string", "title": "Marca da reserva (uso interno)" }
+  },
+  "required": ["evento_id", "codigo"],
+  "rls": {
+    "read": {
+      "$or": [
+        { "data.evento_owner_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

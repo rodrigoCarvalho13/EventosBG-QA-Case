@@ -1,0 +1,24 @@
+{
+  "name": "Curtida",
+  "type": "object",
+  "properties": {
+    "tipo": {
+      "type": "string",
+      "title": "Tipo do item",
+      "enum": ["evento", "loja", "materia", "podcast", "criador", "video", "episodio"]
+    },
+    "item_id": { "type": "string", "title": "Item (id)" }
+  },
+  "required": ["tipo", "item_id"],
+  "rls": {
+    "read": {},
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    }
+  }
+}

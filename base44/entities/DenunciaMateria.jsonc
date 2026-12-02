@@ -1,0 +1,27 @@
+{
+  "name": "DenunciaMateria",
+  "type": "object",
+  "properties": {
+    "materia_id": { "type": "string", "title": "Matéria (id)" },
+    "materia_slug": { "type": "string", "title": "Matéria (endereço)" },
+    "materia_titulo": { "type": "string", "title": "Matéria (título)" },
+    "motivo": { "type": "string", "title": "Motivo" },
+    "detalhe": { "type": "string", "title": "Detalhe" },
+    "autor_id": { "type": "string", "title": "Quem denunciou (id)" },
+    "autor_nome": { "type": "string", "title": "Quem denunciou" },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["aberta", "resolvida"],
+      "default": "aberta"
+    },
+    "criada_em": { "type": "string", "title": "Criada em", "format": "date-time" }
+  },
+  "required": ["materia_id", "motivo"],
+  "rls": {
+    "read": { "user_condition": { "role": "admin" } },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

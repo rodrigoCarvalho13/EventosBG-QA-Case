@@ -1,0 +1,47 @@
+{
+  "name": "Notificar Seguidores de Novo Evento",
+  "description": "Envia push e e-mail para seguidores da loja quando um novo evento aprovado e\u0301 cadastrado",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Programacao",
+      "events": [
+        "create",
+        "update"
+      ]
+    },
+    "condition": "${ .trigger.data.status == \"approved\" and .trigger.data.loja_id != null and .trigger.data.loja_id != \"\" and ((.trigger.old_data.status // \"\") != \"approved\") }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "notificar_seguidores_evento",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "notificar": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "notificarSeguidoresNovoEvento",
+            "args": {
+              "evento_id": "${ .trigger.entity_id }",
+              "loja_id": "${ .trigger.data.loja_id }",
+              "title": "${ .trigger.data.title }",
+              "loja_name": "${ .trigger.data.loja_name }",
+              "event_date": "${ .trigger.data.event_date }",
+              "start_time": "${ .trigger.data.start_time }",
+              "day_of_week": "${ .trigger.data.day_of_week }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Notificar seguidores",
+            "description": "Push e e-mail para quem segue a loja"
+          }
+        }
+      }
+    ]
+  }
+}

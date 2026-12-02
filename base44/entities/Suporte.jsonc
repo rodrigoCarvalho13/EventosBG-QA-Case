@@ -1,0 +1,19 @@
+{
+  "name": "Suporte",
+  "type": "object",
+  "properties": {
+    "nome": { "type": "string", "title": "Nome" },
+    "email": { "type": "string", "title": "E-mail" },
+    "assunto": { "type": "string", "title": "Assunto" },
+    "mensagem": { "type": "string", "title": "Mensagem" },
+    "autor_id": { "type": "string", "title": "Usuário (id), se logado" },
+    "resolvido": { "type": "boolean", "title": "Resolvido", "default": false }
+  },
+  "required": ["nome", "email", "mensagem"],
+  "rls": {
+    "read": { "user_condition": { "role": "admin" } },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

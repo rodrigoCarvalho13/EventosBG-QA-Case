@@ -1,0 +1,31 @@
+{
+  "name": "Parceria",
+  "type": "object",
+  "properties": {
+    "loja_id": {
+      "type": "string",
+      "title": "Loja (id)"
+    }
+  },
+  "required": [
+    "loja_id"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

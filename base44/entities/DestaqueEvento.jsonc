@@ -1,0 +1,15 @@
+{
+  "name": "DestaqueEvento",
+  "type": "object",
+  "properties": {
+    "evento_id": { "type": "string", "title": "Evento (id)" },
+    "ate": { "type": "string", "title": "Em destaque até (AAAA-MM-DD)" }
+  },
+  "required": ["evento_id", "ate"],
+  "rls": {
+    "read": {},
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "name": "programacao",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "title": "Título"
+    },
+    "slug": {
+      "type": "string",
+      "title": "Endereço amigável (URL)"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descrição"
+    },
+    "photo_url": {
+      "type": "string",
+      "title": "Foto",
+      "format": "url"
+    },
+    "gallery": {
+      "type": "array",
+      "title": "Galeria",
+      "items": {
+        "type": "string",
+        "format": "url"
+      }
+    },
+    "loja_id": {
+      "type": "string",
+      "title": "Loja (id)"
+    },
+    "loja_slug": {
+      "type": "string",
+      "title": "Loja (endereço amigável)"
+    },
+    "loja_name": {
+      "type": "string",
+      "title": "Loja (nome)"
+    },
+    "location_name": {
+      "type": "string",
+      "title": "Local"
+    },
+    "address": {
+      "type": "string",
+      "title": "Endereço"
+    },
+    "estado": {
+      "type": "string",
+      "title": "Estado (sigla)",
+      "enum": ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
+      "default": "DF"
+    },
+    "cidade": {
+      "type": "string",
+      "title": "Cidade"
+    },
+    "neighborhood": {
+      "type": "string",
+      "title": "Bairro"
+    },
+    "latitude": {
+      "type": "number",
+      "title": "Latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "title": "Longitude"
+    },
+    "recurrence_type": {
+      "type": "string",
+      "title": "Recorrência",
+      "enum": [
+        "fixa",
+        "unica"
+      ],
+      "default": "fixa"
+    },
+    "day_of_week": {
+      "type": "string",
+      "title": "Dia da semana",
+      "enum": [
+        "domingo",
+        "segunda",
+        "terca",
+        "quarta",
+        "quinta",
+        "sexta",
+        "sabado"
+      ]
+    },
+    "event_date": {
+      "type": "string",
+      "title": "Data",
+      "format": "date"
+    },
+    "event_end_date": {
+      "type": "string",
+      "title": "Data final",
+      "format": "date"
+    },
+    "start_time": {
+      "type": "string",
+      "title": "Início"
+    },
+    "end_time": {
+      "type": "string",
+      "title": "Fim"
+    },
+    "contact": {
+      "type": "string",
+      "title": "Contato"
+    },
+    "facebook": { "type": "string", "title": "Facebook" },
+    "youtube": { "type": "string", "title": "YouTube" },
+    "tiktok": { "type": "string", "title": "TikTok" },
+    "instagram": {
+      "type": "string",
+      "title": "Instagram"
+    },
+    "website": {
+      "type": "string",
+      "title": "Site"
+    },
+    "email": {
+      "type": "string",
+      "title": "E-mail",
+      "format": "email"
+    },
+    "tags": {
+      "type": "array",
+      "title": "Tags",
+      "items": {
+        "type": "string"
+      }
+    },
+    "publico": {
+      "type": "string",
+      "title": "Público",
+      "enum": [
+        "misto",
+        "mulheres",
+        "homens"
+      ],
+      "default": "misto"
+    },
+    "entrada": {
+      "type": "string",
+      "title": "Entrada",
+      "enum": [
+        "gratuito",
+        "pago"
+      ],
+      "default": "gratuito"
+    },
+    "valor": {
+      "type": "string",
+      "title": "Valor da entrada"
+    },
+    "alimentacao": {
+      "type": "array",
+      "title": "Alimentação",
+      "items": {
+        "type": "string",
+        "enum": [
+          "lanches",
+          "refeicoes",
+          "bebidas",
+          "pode_levar",
+          "nao_tem"
+        ]
+      }
+    },
+    "tem_inscricao": {
+      "type": "boolean",
+      "title": "Tem inscrição",
+      "default": true
+    },
+    "inscricao_tipo": {
+      "type": "string",
+      "title": "Como se inscrever",
+      "enum": ["site", "link"],
+      "default": "site"
+    },
+    "inscricao_link": {
+      "type": "string",
+      "title": "Link da inscrição externa"
+    },
+    "convite_obrigatorio": {
+      "type": "boolean",
+      "title": "Exige código de convite",
+      "default": false
+    },
+    "has_vagas": {
+      "type": "boolean",
+      "title": "Limitar vagas",
+      "default": false
+    },
+    "vagas": {
+      "type": "number",
+      "title": "Número de vagas"
+    },
+    "suggested_by_name": {
+      "type": "string",
+      "title": "Nome de quem sugeriu"
+    },
+    "suggested_by_email": {
+      "type": "string",
+      "title": "E-mail de quem sugeriu"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "approved"
+    },
+    "rejection_reason": {
+      "type": "string",
+      "title": "Motivo da rejeição"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Presenca",
+  "type": "object",
+  "properties": {
+    "evento_id": { "type": "string", "title": "Evento (id)" },
+    "data": { "type": "string", "title": "Dia da ocorrência (AAAA-MM-DD)" }
+  },
+  "required": ["evento_id", "data"],
+  "rls": {
+    "read": {},
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    }
+  }
+}

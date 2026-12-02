@@ -1,0 +1,27 @@
+{
+  "name": "Video",
+  "type": "object",
+  "properties": {
+    "criador_id": { "type": "string", "title": "Criador (id)" },
+    "criador_name": { "type": "string", "title": "Nome do criador" },
+    "criador_slug": { "type": "string", "title": "Endereço amigável do criador" },
+    "criador_photo": { "type": "string", "title": "Foto do criador" },
+    "criador_influencer": { "type": "boolean", "title": "Criador é influenciador" },
+    "url": { "type": "string", "title": "Link do vídeo" },
+    "platform": { "type": "string", "title": "Plataforma", "enum": ["youtube", "tiktok", "instagram"] },
+    "video_id": { "type": "string", "title": "Id do vídeo na plataforma" },
+    "vertical": { "type": "boolean", "title": "Vídeo vertical" },
+    "title": { "type": "string", "title": "Título" },
+    "thumb_url": { "type": "string", "title": "Capa (thumbnail)" },
+    "criador_owner_id": { "type": "string", "title": "Dono do perfil (quem pode apagar)" },
+    "publicado_em": { "type": "string", "title": "Publicado na plataforma em" },
+    "origem": { "type": "string", "title": "Origem", "enum": ["manual", "youtube_auto"], "default": "manual" }
+  },
+  "required": ["criador_id", "url", "platform", "video_id"],
+  "rls": {
+    "read": {},
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": { "$or": [{ "created_by_id": "{{user.id}}" }, { "data.criador_owner_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } }] },
+    "delete": { "$or": [{ "created_by_id": "{{user.id}}" }, { "data.criador_owner_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } }] }
+  }
+}

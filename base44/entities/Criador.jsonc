@@ -1,0 +1,32 @@
+{
+  "name": "Criador",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "title": "Nome de exibição" },
+    "slug": { "type": "string", "title": "Endereço amigável (URL)" },
+    "bio": { "type": "string", "title": "Bio" },
+    "photo_url": { "type": "string", "title": "Foto" },
+    "estado": {
+      "type": "string",
+      "title": "Estado (sigla)",
+      "enum": ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
+      "default": "DF"
+    },
+    "cidade": { "type": "string", "title": "Cidade" },
+    "influencer": { "type": "boolean", "title": "Perfil de influenciador", "default": false },
+    "instagram": { "type": "string", "title": "Instagram (@)" },
+    "youtube": { "type": "string", "title": "YouTube (@ ou link)" },
+    "tiktok": { "type": "string", "title": "TikTok (@)" },
+    "ultimo_video_em": { "type": "string", "title": "Último vídeo em" },
+    "youtube_channel_id": { "type": "string", "title": "Id do canal do YouTube (automático)" },
+    "youtube_canal_ref": { "type": "string", "title": "YouTube usado para achar o canal (automático)" },
+    "youtube_sync_em": { "type": "string", "title": "Última busca de vídeos no YouTube (automático)" }
+  },
+  "required": ["name"],
+  "rls": {
+    "read": {},
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": { "$or": [{ "created_by_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } }] },
+    "delete": { "$or": [{ "created_by_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } }] }
+  }
+}

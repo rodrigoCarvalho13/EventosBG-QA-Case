@@ -1,0 +1,41 @@
+{
+  "name": "Aviso Discord de Evento Aprovado",
+  "description": "Envia uma notifica\u00e7\u00e3o ao Discord sempre que um evento \u00e9 aprovado na programa\u00e7\u00e3o.",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "Programacao",
+      "events": [
+        "create",
+        "update"
+      ]
+    },
+    "condition": "${ (.trigger.event_type == \"create\" and .trigger.data.status == \"approved\") or (.trigger.event_type == \"update\" and .trigger.data.status == \"approved\" and (.trigger.old_data.status // \"\") != \"approved\") }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "aviso_discord_evento_aprovado",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "notificar": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "notificarEventoDiscord",
+            "args": {
+              "evento_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Avisar no Discord",
+            "description": "Posta o evento aprovado no canal"
+          }
+        }
+      }
+    ]
+  }
+}

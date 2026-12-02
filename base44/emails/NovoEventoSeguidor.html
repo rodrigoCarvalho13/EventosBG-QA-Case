@@ -1,0 +1,61 @@
+<mjml>
+  <mj-head>
+    <mj-title>Novo evento em {{loja_name}}: {{event_title}}</mj-title>
+    <mj-preview>Novo evento cadastrado em uma loja que você segue</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-text color="#291e14" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#c19433" color="#000000" border-radius="12px" font-weight="700" inner-padding="14px 28px" align="left" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#fdfdfc">
+    <mj-section padding="0" background-color="#c19433">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6ac9783cda52a3915aaaacd6/6211fdaa8_logo.png" alt="Bora Jogar BSB" width="120px" padding="16px 36px" href="https://eventosboardgame.com" />
+      </mj-column>
+    </mj-section>
+    <mj-section padding="40px 36px 8px">
+      <mj-column>
+        <mj-text color="#72614f" font-size="14px">
+          Olá, {{first_name}}!
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0 36px 12px">
+      <mj-column>
+        <mj-text font-family="Fraunces, Georgia, serif" font-size="28px" font-weight="700" line-height="1.2">
+          Novo evento em {{loja_name}}
+        </mj-text>
+        <mj-text color="#72614f" padding-top="8px">
+          Um evento que você pode gostar acabou de ser cadastrado em uma loja que você segue.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="12px 36px" background-color="#fdfdfc">
+      <mj-column>
+        <mj-text font-family="Fraunces, Georgia, serif" font-size="20px" font-weight="600">
+          {{event_title}}
+        </mj-text>
+        <mj-text color="#72614f" padding-top="6px">
+          {{event_schedule}}
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="12px 36px 32px">
+      <mj-column>
+        <mj-button href="{{event_url}}">
+          Ver evento
+        </mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="20px 36px 40px" background-color="#fdfdfc">
+      <mj-column>
+        <mj-divider border-color="#e5e7eb" padding="0 0 16px" />
+        <mj-text color="#72614f" font-size="13px">
+          Você recebeu este e-mail porque segue {{loja_name}} no EventosBG. Acesse o app para parar de seguir.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

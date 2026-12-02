@@ -1,0 +1,36 @@
+{
+  "name": "Seguindo",
+  "type": "object",
+  "properties": {
+    "loja_id": {
+      "type": "string",
+      "title": "Loja (id)"
+    }
+  },
+  "required": [
+    "loja_id"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

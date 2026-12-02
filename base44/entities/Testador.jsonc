@@ -1,0 +1,60 @@
+{
+  "name": "Testador",
+  "type": "object",
+  "properties": {
+    "nome": { "type": "string", "title": "Nome que aparece no perfil" },
+    "bio": { "type": "string", "title": "Sobre você como testador" },
+    "jogos_testados": { "type": "array", "title": "Jogos que já testou", "items": { "type": "string" } },
+    "tipos_jogo": { "type": "array", "title": "Tipos de jogo que gosta de testar", "items": { "type": "string" } },
+    "experiencia": {
+      "type": "string",
+      "title": "Experiência com testes",
+      "enum": ["iniciante", "intermediario", "experiente"],
+      "default": "iniciante"
+    },
+    "modalidade": {
+      "type": "string",
+      "title": "Modalidade",
+      "enum": ["presencial", "online", "tanto_faz"],
+      "default": "presencial"
+    },
+    "estado": { "type": "string", "title": "Estado (sigla)" },
+    "cidade": { "type": "string", "title": "Cidade" },
+    "contato_tipo": {
+      "type": "string",
+      "title": "Como falar com você",
+      "enum": ["whatsapp", "instagram", "email", "telegram", "discord"],
+      "default": "instagram"
+    },
+    "contato": { "type": "string", "title": "Contato (público)" },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["ativo", "pausado"],
+      "default": "ativo"
+    }
+  },
+  "required": ["nome", "contato"],
+  "rls": {
+    "read": {
+      "$or": [
+        { "data.status": "ativo" },
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "delete": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    }
+  }
+}

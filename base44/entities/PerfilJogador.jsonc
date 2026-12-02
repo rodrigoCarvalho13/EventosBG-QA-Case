@@ -1,0 +1,32 @@
+{
+  "name": "PerfilJogador",
+  "type": "object",
+  "properties": {
+    "apelido": { "type": "string", "title": "Como quer ser chamado" },
+    "bio": { "type": "string", "title": "Sobre você" },
+    "jogos_favoritos": { "type": "array", "title": "Jogos favoritos", "items": { "type": "string" } },
+    "estado": { "type": "string", "title": "Estado (sigla)" },
+    "cidade": { "type": "string", "title": "Cidade" }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "delete": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    }
+  }
+}

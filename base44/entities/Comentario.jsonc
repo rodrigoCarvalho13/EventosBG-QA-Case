@@ -1,0 +1,65 @@
+{
+  "name": "Comentario",
+  "type": "object",
+  "properties": {
+    "loja_id": {
+      "type": "string",
+      "title": "Loja (id)"
+    },
+    "name": {
+      "type": "string",
+      "title": "Nome"
+    },
+    "rating": {
+      "type": "number",
+      "title": "Nota",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 5
+    },
+    "text": {
+      "type": "string",
+      "title": "Coment\u00e1rio"
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "approved"
+    }
+  },
+  "required": [
+    "loja_id",
+    "name",
+    "rating"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

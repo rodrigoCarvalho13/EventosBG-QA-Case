@@ -1,0 +1,19 @@
+{
+  "name": "CurtidaMonitor",
+  "type": "object",
+  "properties": {
+    "monitor_id": { "type": "string", "title": "Monitor (id)" }
+  },
+  "required": ["monitor_id"],
+  "rls": {
+    "read": {},
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    }
+  }
+}

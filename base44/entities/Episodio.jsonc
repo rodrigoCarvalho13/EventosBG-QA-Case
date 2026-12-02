@@ -1,0 +1,22 @@
+{
+  "name": "Episodio",
+  "type": "object",
+  "properties": {
+    "podcast_id": { "type": "string", "title": "Podcast (id)" },
+    "podcast_name": { "type": "string", "title": "Nome do podcast" },
+    "podcast_slug": { "type": "string", "title": "Endereço amigável do podcast" },
+    "podcast_photo": { "type": "string", "title": "Capa do podcast" },
+    "url": { "type": "string", "title": "Link do episódio" },
+    "platform": { "type": "string", "title": "Plataforma", "enum": ["spotify", "youtube", "apple", "outro"] },
+    "episodio_id": { "type": "string", "title": "Id na plataforma" },
+    "title": { "type": "string", "title": "Título" },
+    "thumb_url": { "type": "string", "title": "Capa do episódio" }
+  },
+  "required": ["podcast_id", "url", "platform"],
+  "rls": {
+    "read": {},
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": { "$or": [{ "created_by_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } }] },
+    "delete": { "$or": [{ "created_by_id": "{{user.id}}" }, { "user_condition": { "role": "admin" } }] }
+  }
+}

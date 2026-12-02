@@ -1,0 +1,180 @@
+{
+  "name": "Loja",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Nome"
+    },
+    "slug": {
+      "type": "string",
+      "title": "Endereço amigável (URL)"
+    },
+    "description": {
+      "type": "string",
+      "title": "Descrição"
+    },
+    "photo_url": {
+      "type": "string",
+      "title": "Foto",
+      "format": "url"
+    },
+    "gallery": {
+      "type": "array",
+      "title": "Galeria",
+      "items": {
+        "type": "string",
+        "format": "url"
+      }
+    },
+    "type": {
+      "type": "string",
+      "title": "Tipo",
+      "enum": [
+        "luderia",
+        "loja",
+        "cafe",
+        "bar",
+        "espaco",
+        "organizador",
+        "editora"
+      ],
+      "default": "luderia"
+    },
+    "address": {
+      "type": "string",
+      "title": "Endereço"
+    },
+    "estado": {
+      "type": "string",
+      "title": "Estado (sigla)",
+      "enum": ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"],
+      "default": "DF"
+    },
+    "cidade": {
+      "type": "string",
+      "title": "Cidade"
+    },
+    "neighborhood": {
+      "type": "string",
+      "title": "Bairro"
+    },
+    "latitude": {
+      "type": "number",
+      "title": "Latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "title": "Longitude"
+    },
+    "phone": {
+      "type": "string",
+      "title": "Telefone"
+    },
+    "whatsapp": {
+      "type": "string",
+      "title": "WhatsApp"
+    },
+    "email": {
+      "type": "string",
+      "title": "E-mail",
+      "format": "email"
+    },
+    "website": {
+      "type": "string",
+      "title": "Website"
+    },
+    "facebook": { "type": "string", "title": "Facebook" },
+    "youtube": { "type": "string", "title": "YouTube" },
+    "tiktok": { "type": "string", "title": "TikTok" },
+    "instagram": {
+      "type": "string",
+      "title": "Instagram"
+    },
+    "produtos": {
+      "type": "array",
+      "title": "Produtos à venda",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "title": "Nome" },
+          "description": { "type": "string", "title": "Descrição" },
+          "photo_url": { "type": "string", "title": "Foto" },
+          "price": { "type": "string", "title": "Preço" },
+          "link": { "type": "string", "title": "Link para comprar" }
+        }
+      }
+    },
+    "acervo": {
+      "type": "array",
+      "title": "Acervo: jogos disponíveis para jogar no local",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "title": "Tags",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "approved"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

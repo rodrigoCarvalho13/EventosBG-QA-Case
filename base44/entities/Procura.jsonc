@@ -1,0 +1,62 @@
+{
+  "name": "Procura",
+  "type": "object",
+  "properties": {
+    "canal": {
+      "type": "string",
+      "title": "Canal",
+      "enum": ["jogadores", "grupo", "playtest", "criacao", "jogo", "outro"],
+      "default": "jogadores"
+    },
+    "titulo": { "type": "string", "title": "O que você procura" },
+    "descricao": { "type": "string", "title": "Detalhes" },
+    "jogo": { "type": "string", "title": "Jogo (opcional)" },
+    "modalidade": {
+      "type": "string",
+      "title": "Modalidade",
+      "enum": ["presencial", "online", "tanto_faz"],
+      "default": "presencial"
+    },
+    "estado": { "type": "string", "title": "Estado (sigla)" },
+    "cidade": { "type": "string", "title": "Cidade" },
+    "bairro": { "type": "string", "title": "Bairro ou região (opcional)" },
+    "autor_nome": { "type": "string", "title": "Nome que aparece no anúncio" },
+    "contato_tipo": {
+      "type": "string",
+      "title": "Como falar com você",
+      "enum": ["whatsapp", "instagram", "email", "telegram", "discord"],
+      "default": "instagram"
+    },
+    "contato": { "type": "string", "title": "Contato (público)" },
+    "renovado_em": { "type": "string", "title": "Renovado em (data e hora)" },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["ativo", "encerrado"],
+      "default": "ativo"
+    }
+  },
+  "required": ["canal", "titulo", "contato"],
+  "rls": {
+    "read": {
+      "$or": [
+        { "data.status": "ativo" },
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "delete": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    }
+  }
+}

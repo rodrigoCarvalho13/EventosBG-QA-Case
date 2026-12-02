@@ -1,0 +1,52 @@
+{
+  "name": "Lancamento",
+  "type": "object",
+  "properties": {
+    "titulo": { "type": "string", "title": "Nome do jogo" },
+    "editora": { "type": "string", "title": "Editora" },
+    "editora_id": { "type": "string", "title": "Editora cadastrada (id da Loja, opcional)" },
+    "tipo": {
+      "type": "string",
+      "title": "Tipo",
+      "enum": ["prevenda", "financiamento", "lancamento"],
+      "default": "prevenda"
+    },
+    "data_inicio": { "type": "string", "title": "Começa em (AAAA-MM-DD)" },
+    "data_fim": { "type": "string", "title": "Termina em (AAAA-MM-DD, opcional)" },
+    "imagem_url": { "type": "string", "title": "Capa" },
+    "descricao": { "type": "string", "title": "Sobre o jogo" },
+    "jogadores": { "type": "string", "title": "Jogadores (ex.: 2 a 4)" },
+    "duracao": { "type": "string", "title": "Duração (ex.: 45 min)" },
+    "preco": { "type": "string", "title": "Preço" },
+    "link": { "type": "string", "title": "Link da pré-venda, campanha ou loja" },
+    "status": {
+      "type": "string",
+      "title": "Status",
+      "enum": ["publicado", "rascunho"],
+      "default": "publicado"
+    }
+  },
+  "required": ["titulo", "editora", "data_inicio"],
+  "rls": {
+    "read": {
+      "$or": [
+        { "data.status": "publicado" },
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "create": { "created_by_id": "{{user.id}}" },
+    "update": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    },
+    "delete": {
+      "$or": [
+        { "created_by_id": "{{user.id}}" },
+        { "user_condition": { "role": "admin" } }
+      ]
+    }
+  }
+}
